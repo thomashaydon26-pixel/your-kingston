@@ -1,0 +1,97 @@
+{
+ "updated": "2026-12-25",
+ "venues": {
+  "grand": [
+   "Kingston Grand Theatre",
+   "218 Princess St",
+   "Kingston",
+   44.232014,
+   -76.486429
+  ],
+  "spp": [
+   "Slush Puppie Place",
+   "1 The Tragically Hip Way",
+   "Kingston",
+   44.233208,
+   -76.479625
+  ],
+  "isabel": [
+   "Isabel Bader Centre",
+   "390 King St W",
+   "Kingston",
+   44.220533,
+   -76.50661
+  ],
+  "tett": [
+   "Tett Centre",
+   "370 King St W",
+   "Kingston",
+   44.220936,
+   -76.506135
+  ],
+  "spire": [
+   "The Spire",
+   "82 Sydenham St",
+   "Kingston",
+   44.229982,
+   -76.488269
+  ],
+  "memc": [
+   "Memorial Centre",
+   "303 York St",
+   "Kingston",
+   44.23933,
+   -76.499835
+  ],
+  "queens": [
+   "Queen's University",
+   "",
+   "Kingston",
+   null,
+   null
+  ],
+  "lib-central": [
+   "Library, Central Branch",
+   "130 Johnson St",
+   "Kingston",
+   44.229796,
+   -76.484969
+  ],
+  "lib-calvin": [
+   "Library, Calvin Park Branch",
+   "88 Wright Cres",
+   "Kingston",
+   44.238732,
+   -76.517492
+  ],
+  "lib-turner": [
+   "Library, Isabel Turner Branch",
+   "935 Gardiners Rd",
+   "Kingston",
+   44.254689,
+   -76.571719
+  ],
+  "lib-rideau": [
+   "Library, Rideau Heights Branch",
+   "85 MacCauley St",
+   "Kingston",
+   44.265158,
+   -76.483083
+  ],
+  "lib-pitt": [
+   "Library, Pittsburgh Branch",
+   "80 Gore Rd",
+   "Kingston",
+   44.259582,
+   -76.461215
+  ],
+  "lib-east": [
+   "Library, Kingston East Community Centre",
+   "",
+   "Kingston",
+   null,
+   null
+  ]
+ },
+ "events": []
+}
