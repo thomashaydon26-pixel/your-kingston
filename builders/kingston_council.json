@@ -1,0 +1,138 @@
+{
+ "council": [
+  [
+   "Glenn",
+   "Conny Glenn",
+   0,
+   ""
+  ],
+  [
+   "Sahai",
+   "Vic Sahai",
+   1,
+   ""
+  ],
+  [
+   "Chaves",
+   "Paul Chaves",
+   2,
+   ""
+  ],
+  [
+   "Osanic",
+   "Lisa Osanic",
+   3,
+   ""
+  ],
+  [
+   "Stephen",
+   "Wendy Stephen",
+   4,
+   ""
+  ],
+  [
+   "Amos",
+   "Don Amos",
+   5,
+   ""
+  ],
+  [
+   "Hassan",
+   "Jimmy Hassan",
+   6,
+   ""
+  ],
+  [
+   "Tozzo",
+   "Brandon Tozzo",
+   7,
+   ""
+  ],
+  [
+   "McLaren",
+   "Jeff McLaren",
+   8,
+   ""
+  ],
+  [
+   "Cinanni",
+   "Vincent Cinanni",
+   9,
+   ""
+  ],
+  [
+   "Palone",
+   "Annie Palone",
+   10,
+   ""
+  ],
+  [
+   "Mortley",
+   "Aba Mortley",
+   11,
+   ""
+  ],
+  [
+   "Boehme",
+   "Ryan Boehme",
+   12,
+   ""
+  ]
+ ],
+ "contact": {
+  "Sahai": [
+   "vsahai@cityofkingston.ca",
+   "613-539-8707"
+  ],
+  "Chaves": [
+   "pchaves@cityofkingston.ca",
+   "613-331-6995"
+  ],
+  "Osanic": [
+   "losanic@cityofkingston.ca",
+   "613-389-7336"
+  ],
+  "Stephen": [
+   "wstephen@cityofkingston.ca",
+   "613-217-2250"
+  ],
+  "Amos": [
+   "damos@cityofkingston.ca",
+   "613-217-2153"
+  ],
+  "Hassan": [
+   "jhassan@cityofkingston.ca",
+   "613-217-2324"
+  ],
+  "Tozzo": [
+   "btozzo@cityofkingston.ca",
+   "613-217-2529"
+  ],
+  "McLaren": [
+   "jmclaren@cityofkingston.ca",
+   "613-888-4327"
+  ],
+  "Cinanni": [
+   "vcinanni@cityofkingston.ca",
+   "613-217-3593"
+  ],
+  "Palone": [
+   "apalone@cityofkingston.ca",
+   "613-539-7605"
+  ],
+  "Mortley": [
+   "amortley@cityofkingston.ca",
+   "613-539-7031"
+  ],
+  "Boehme": [
+   "rnboehme@cityofkingston.ca",
+   "613-888-3924"
+  ],
+  "Glenn": null
+ },
+ "former": [],
+ "term": "2026-11-15",
+ "open": [],
+ "up": [],
+ "votes": []
+}

@@ -162,3 +162,14 @@ A starting list only. Step 6 checks every number, hour and cost on each service'
 - My first guess at the weather feed address was wrong.
 - No event feed, school bus feed, Hydro One map or domain check was done.
 - Phone numbers in Community Support come from City and hospital pages, not from each service.
+
+## Corrections and additions, 25 Dec 2026
+
+- Blue and grey boxes alternate weekly. Emterra collects them (1-888-597-1541), not the City. The City's Waste_Collection_Area layer does NOT show which week: two Friday homes in the same area were on opposite weeks in the City's calendar.
+- Two free garbage bags for the pickup in the week of 4 January 2027, seen in the City's calendar.
+- The yard waste site is at 189-199 Lappan's Lane. The recycling depot at 196 is permanently closed. The hazardous waste depot is closed for construction.
+- The City does not pick up large items.
+- 2026 holidays: Friday homes move to Sunday 27 December, then Saturday 2 January. Christmas trees are not picked up at the curb.
+- Outdoor rink status: https://www.cityofkingston.ca/activities-and-recreation/facilities/arenas-and-rinks/outdoor-rinks-map-and-status/
+- Community alerts: Kingston Police use Alertable, https://www.kingstonpolice.ca/alertable
+- Plow record times run about 5 hours ahead, so the site shows the day only.

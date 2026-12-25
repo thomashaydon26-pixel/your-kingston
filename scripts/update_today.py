@@ -1,9 +1,8 @@
-"""Builds today.json for the "Today in Belleville" section.
+"""Builds today.json for the "Today in Kingston" section.
 
   weather  Environment and Climate Change Canada, public API
-  roads    City of Belleville road closure layer (what the City's own closure map shows)
   bus      Tri-Board's public notices page (school days only)
-  news     Quinte News and InQuinte public feeds, plus Google Alerts emails when a folder of them is given
+  news     YGK News and City of Kingston public feeds, plus Google Alerts emails when a folder of them is given
 Each part is separate: if one source fails, that part is left out and the site says to check the source. Nothing is guessed.
 Usage: python update_today.py out.json [folder of .eml files]
 """
@@ -12,22 +11,18 @@ from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
-UA = {'User-Agent': 'YourBelleville/1.0 (community site)'}; NOW = D.datetime.now(D.timezone.utc); Z = lambda t: t.astimezone(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+UA = {'User-Agent': 'YourKingston/1.0 (community site; yourcommunitydashboard@gmail.com)'}; NOW = D.datetime.now(D.timezone.utc); Z = lambda t: t.astimezone(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 def get(u, data=None):
     h = dict(UA); h.update({'Content-Type': 'application/json; charset=utf-8'} if data else {})
     return urllib.request.urlopen(urllib.request.Request(u, json.dumps(data).encode() if data else None, h), timeout=25).read().decode('utf8', 'replace')
 txt = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', html.unescape(s or '')))).strip()
 
 def weather():
-    p = json.loads(get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-3?f=json'))['properties']
-    assert p['name']['en'] == 'Belleville'; return p        # the page reads the same record, live
+    p = json.loads(get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-69?f=json'))['properties']
+    assert p['name']['en'] == 'Kingston'; return p        # the page reads the same record, live
 def alerts():
-    d = json.loads(get('https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-77.40,44.15,-77.37,44.18&limit=50'))
-    return dict(at=Z(NOW), list=[f['properties'] for f in d['features'] if 'Belleville' in (f['properties'].get('feature_name_en') or '')])
-def roads():
-    d = json.loads(get('https://gis.belleville.ca/arcgis/rest/services/BV_GIS/Road_Closures/MapServer/0/query?where=1%3D1&outFields=Closure_Type,Street_Name,From_Street,To_Street,Description,Start_Date,End_Date&returnGeometry=true&outSR=4326&geometryPrecision=5&f=json'))
-    # g is the closed stretch as lat, lon, lat, lon... times 100,000, so the page can say how far away it is
-    return dict(at=Z(NOW), list=[{**f['attributes'], 'g': [[round(v * 1e5) for x, y in p for v in (y, x)] for p in (f.get('geometry') or {}).get('paths', [])]} for f in d['features']])
+    d = json.loads(get('https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-76.52,44.22,-76.48,44.26&limit=50'))
+    return dict(at=Z(NOW), list=[f['properties'] for f in d['features'] if 'Kingston' in (f['properties'].get('feature_name_en') or '')])
 def bus():
     q = dict(draw=1, start=0, length=50, order=[dict(column=1, dir='desc')], search=dict(value='', regex=False),
              columns=[dict(data=c, name='', searchable=True, orderable=True, search=dict(value='', regex=False)) for c in ('AppliesTo', 'Message', 'CreateTimeDisplay')], alertCondition=dict(RangeType='0'))
@@ -39,19 +34,19 @@ def bus():
 # Headlines often name people in crime, court and death stories, so those stories are left out.
 SKIP = re.compile(r"\b(charg\w+|arrest\w*|polic\w*|opp|rcmp|murder\w*|homicid\w*|manslaughter|assault\w*|death\w*|dead|deadly|fatal\w*|die[sd]?|dying|kill\w*|obituar\w*|funeral\w*|court\w*|guilty|sentenc\w*|trial|inmate|prison\w*|jail\w*|missing|stab\w*|shot|shooting\w*|gun\w*|weapon\w*|drug\w*|fentanyl|overdos\w*|traffick\w*|sex\w*|abuse\w*|violen\w*|impaired|suspect\w*|robber\w*|theft\w*|stolen|thie\w+|fraud\w*|crash\w*|collision\w*|victim\w*|suicid\w*|wanted|warrant\w*|crimestoppers|crime\w*)\b", re.I)
 # Google Alerts also picks up copycat and junk sites, so only these outlets are shown.
-OUTLET = {'quintenews.com': 'Quinte News', 'inquinte.ca': 'InQuinte', 'intelligencer.ca': 'The Intelligencer', 'countylive.ca': 'County Live', 'belleville.ca': 'City of Belleville', 'globalnews.ca': 'Global News', 'cbc.ca': 'CBC', 'ctvnews.ca': 'CTV News', 'thestar.com': 'Toronto Star', 'theglobeandmail.com': 'The Globe and Mail', 'thewhig.com': 'Kingston Whig-Standard', 'hpedsb.on.ca': 'HPEDSB', 'loyalistcollege.com': 'Loyalist College', 'quintehealth.ca': 'Quinte Health'}
+OUTLET = {'ygknews.ca': 'YGK News', 'cityofkingston.ca': 'City of Kingston', 'kingstonist.com': 'Kingstonist', 'thewhig.com': 'Kingston Whig-Standard', 'globalnews.ca': 'Global News', 'cbc.ca': 'CBC', 'ctvnews.ca': 'CTV News', 'thestar.com': 'Toronto Star', 'theglobeandmail.com': 'The Globe and Mail', 'queensu.ca': 'Queen’s University', 'limestone.on.ca': 'Limestone District School Board', 'kingstonhsc.ca': 'Kingston Health Sciences Centre', 'utilitieskingston.com': 'Utilities Kingston'}
 def outlet(u):
     h = (urlparse(u).hostname or '').lower().removeprefix('www.')
     return next((n for k, n in OUTLET.items() if h == k or h.endswith('.' + k)), None) if u.startswith('https://') else None
-OTHER = re.compile(r'\bBelleville,? (Ill\w*|IL|N\.?J|New Jersey|Mich\w*|MI|Wis\w*|WI|Kan\w*|KS|Penn\w*|PA|Texas|TX)\b|\bBelleville (Street|St)\b|Cobourg|Kingston Police')
+OTHER = re.compile(r'\bKingston,? (Jamaica|NY|N\.?Y|New York|Tenn\w*|TN|Penn\w*|PA|upon|Upon)\b|\bJamaica\b|Noise exemption|Filming Notice', re.I)
 def feeds():
-    for u, need in (('https://www.quintenews.com/feed/', False), ('https://www.inquinte.ca/feed/', True)):
+    for u, need in (('https://ygknews.ca/feed/', False), ('https://www.cityofkingston.ca/news/rss/', False)):
         try: items = list(X.fromstring(get(u)).iter('item'))
         except Exception as e: print('news feed skipped:', urlparse(u).hostname, type(e).__name__); continue
         for i in items:
-            t, s = txt(i.findtext('title')), txt(i.findtext('description')); c = [x.text for x in i.findall('category')]
-            if 'Opinion' in c or t.upper().startswith('LOOKING BACK'): continue
-            if 'Belleville' in t + ' ' + s or 'Belleville' in c: yield t, i.findtext('link').strip(), parsedate_to_datetime(i.findtext('pubDate')), s
+            t, s = txt(i.findtext('title')), txt(i.findtext('description') or ''); c = [x.text for x in i.findall('category')]
+            if 'Opinion' in c or not i.findtext('pubDate'): continue
+            at = parsedate_to_datetime(i.findtext('pubDate')); yield t, i.findtext('link').strip(), at if at.tzinfo else at.replace(tzinfo=ZoneInfo('America/Toronto')), s
 def google(folder):
     for p in sorted(Path(folder).glob('*.eml')):
         m = email.message_from_bytes(p.read_bytes(), policy=email.policy.default)
@@ -61,7 +56,7 @@ def google(folder):
         b = m.get_body(preferencelist=('html',)); when = parsedate_to_datetime(str(m['Date']))
         for u, t in re.findall(r'(?is)<a[^>]+href="(https://www\.google\.com/url\?[^"]+)"[^>]*>(.*?)</a>', b.get_content() if b else ''):
             u = (parse_qs(urlparse(html.unescape(u)).query).get('url') or [''])[0]; t = txt(t)
-            if len(t) > 18 and 'google.' not in (urlparse(u).hostname or ''): yield t, u, when, 'Belleville'
+            if len(t) > 18 and 'google.' not in (urlparse(u).hostname or ''): yield t, u, when, 'Kingston'
 def news(folder=None):
     out, seen = [], set()
     for t, u, at, s in sorted([*feeds(), *(google(folder) if folder else [])], key=lambda x: x[2], reverse=True):
@@ -71,7 +66,7 @@ def news(folder=None):
     return out[:5]
 if __name__ == '__main__':
     r = {'at': Z(NOW)}
-    for n, f in (('weather', weather), ('wx', alerts), ('roads', roads), ('bus', bus), ('news', lambda: news(sys.argv[2] if len(sys.argv) > 2 else None))):
+    for n, f in (('weather', weather), ('wx', alerts), ('bus', bus), ('news', lambda: news(sys.argv[2] if len(sys.argv) > 2 else None))):
         try: r[n] = f()
         except Exception as e: r[n] = None; print('skipped', n, type(e).__name__, str(e)[:120])
     Path(sys.argv[1]).write_text(json.dumps(r, ensure_ascii=False, separators=(',', ':')))

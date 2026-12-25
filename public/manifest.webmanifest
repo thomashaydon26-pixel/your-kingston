@@ -1,12 +1,12 @@
 {
- "name": "Your Belleville",
- "short_name": "Your Belleville",
+ "name": "Your Kingston",
+ "short_name": "Your Kingston",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0d5470",
- "theme_color": "#0d5470",
+ "background_color": "#1d4e7a",
+ "theme_color": "#1d4e7a",
  "icons": [
   {
    "src": "icon-192.png",
