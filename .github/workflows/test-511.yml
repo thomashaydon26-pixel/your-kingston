@@ -1,0 +1,19 @@
+name: Test 511 Ontario road data
+# A one-time check. It publishes nothing. Delete it once the answer is known.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/test-511.yml', 'scripts/test_511.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/test_511.py
+        env:
+          ON511_KEY: ${{ secrets.ON511_KEY }}
