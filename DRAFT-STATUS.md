@@ -12,7 +12,7 @@ This branch is a working draft. Nothing is published from it. The timers are swi
 - **What's Open Now.** Libraries, pools and gyms, community centres, outdoor rinks. Hours were typed in by hand on 26 Dec 2026 and stop showing after 31 Mar 2027.
 - **Community Support.** 33 services in 9 topics. 72 food places and 34 public washrooms on a map.
 - **Politics.** The same council arc and vote grid as Your Belleville. Councillors, meetings, budget, planning files. 57 split votes since January 2025, compared with the council minutes on 26 Dec 2026. To add more, see `builders/4_votes_kingston.py`. Check each one against the minutes first.
-- **Where Each $100 Goes.** The final 2026 budget, in `public/budget.json`. Made and checked by `builders/5_budget_kingston.py`. Replace it when the 2027 budget passes. **Compare With** sets it beside Belleville’s 2026 budget. Add a city in the `COMPARE` line.
+- **Where Each $100 Goes.** The final 2026 budget, in `public/budget.json`. Made and checked by `builders/5_budget_kingston.py`. Replace it when the 2027 budget passes. **Compare With** sets it beside the 2026 budgets of Belleville and Prince Edward County. Add a city in the `COMPARE` line.
 - **Safety.** 7 red light cameras, 67 community safety zones. No crime map.
 
 ## Built but off
