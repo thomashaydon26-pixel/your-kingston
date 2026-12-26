@@ -181,3 +181,4 @@ A starting list only. Step 6 checks every number, hour and cost on each service'
 - Speed cameras ended across Ontario on 14 Nov 2025. Red light cameras remain.
 - Divided council votes come from the City's voting table. Two of its rows look wrong: 2 Dec 2025, Queen Mary Road, has 14 names for a council of 13, and 18 Feb 2025, Cricket Field Option 4, says Carried at 4 to 9.
 - City holiday hours for pools, gyms and community centres on 1 Jan were not published, so the site says to call first.
+- The 55 split votes in the City's table were compared with the council minutes. 44 match, 8 were corrected, 3 were left out. Five were added from the minutes, four of which the table lists as unanimous. Votes the table lists as unanimous were not all checked.

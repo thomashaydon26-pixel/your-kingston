@@ -4,6 +4,8 @@
 2. A person fills in the "Checked?" column: yes or no. They can also reword the title.
 3. python builders/4_votes_kingston.py apply council-votes-to-check.xlsx public/votes.json      publishes only the rows marked yes
 
+Always compare each vote with the minutes. On 26 Dec 2026, 11 of 55 rows in the City's table were wrong or not the real decision,
+and 4 split votes were listed as unanimous.
 Keep the unchecked sheet out of this repository, because the repository is public. Needs: pip install openpyxl
 """
 import collections as C, datetime as D, json, re, sys, urllib.parse, urllib.request
@@ -62,6 +64,7 @@ def apply(src, out):
         f, a, b = ([x.strip() for x in (r[i] or '').split(',') if x.strip()] for i in (4, 5, 6)); assert len(set(f + a + b)) == 13, ('13 names are needed', r[1], r[2])
         p = str(r[3]).startswith('Passed'); assert (len(f) > len(a)) == p, ('the result does not match the count', r[1], r[2])
         V.append(dict(d=str(r[1])[:10], h=r[2].strip(), p=int(p), f=f, a=a, b=b, c=r[8]))
+    V.sort(key=lambda v: v['d'], reverse=True)
     used = {x for v in V for k in 'fab' for x in v[k]}
     json.dump(dict(votes=V, former=[[k, n] for k, n in FORMER.items() if k in used]), open(out, 'w'), ensure_ascii=False, separators=(',', ':')); print(len(V), 'checked votes published')
 if __name__ == '__main__': sheet(sys.argv[2]) if sys.argv[1] == 'sheet' else apply(sys.argv[2], sys.argv[3])
