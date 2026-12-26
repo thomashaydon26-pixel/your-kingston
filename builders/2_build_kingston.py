@@ -126,5 +126,6 @@ if (S / 'dev.json').exists():
     for f in json.load(open(S / 'dev.json')):
         a, g = f['attributes'], f.get('geometry'); y = re.search(r'-(20\d\d)$', a['RECORD_ID'] or '')
         if g and y and int(y[1]) >= D.date.today().year - 1 and a['RECORD_TYPE'] in TYPE and a['RECORD_STATUS'] in OPEN and (a['DASH_URL'] or '').startswith('https://aca-prodca.accela.com/KINGSTON/'):
-            dev.append(dict(l=name(re.sub(r',.*', '', a['ADDR_FULL']).strip()), k=TYPE[a['RECORD_TYPE']], r=OPEN[a['RECORD_STATUS']], s=0, c=[round(g['y'], 5), round(g['x'], 5)], u=a['DASH_URL'], id=a['RECORD_ID']))
+            if a['ADDR_FULL'].startswith('216 ONTARIO ST'): continue          # city-wide changes are filed at City Hall's address
+            dev.append(dict(l=re.sub(r'^(\d+) W (King St W)$|\b(\d+) Hwy$', lambda k: f'{k[1]} {k[2]}' if k[1] else 'Hwy ' + k[3], name(re.sub(r',.*', '', a['ADDR_FULL']).strip())), k=TYPE[a['RECORD_TYPE']], r=OPEN[a['RECORD_STATUS']], s=0, c=[round(g['y'], 5), round(g['x'], 5)], u=a['DASH_URL'], id=a['RECORD_ID']))
 W('politics.json', dict(checked=D.date.today().isoformat(), **json.load(open(Path(__file__).parent / 'kingston_council.json')), dev=dev)); print(len(dev), 'planning files')

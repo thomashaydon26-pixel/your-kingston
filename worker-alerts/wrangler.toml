@@ -1,0 +1,22 @@
+# Alerts. NOT deployed. See READ-ME.md
+name = "your-kingston-alerts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE = "https://city-domain.example"
+MAIL = "yourcommunitydashboard@gmail.com"
+VAPID_PUBLIC = "fill in from make-keys.mjs"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[durable_objects.bindings]]
+name = "ALERTS"
+class_name = "Alerts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Alerts"]

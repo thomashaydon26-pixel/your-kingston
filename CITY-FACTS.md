@@ -173,3 +173,11 @@ A starting list only. Step 6 checks every number, hour and cost on each service'
 - Outdoor rink status: https://www.cityofkingston.ca/activities-and-recreation/facilities/arenas-and-rinks/outdoor-rinks-map-and-status/
 - Community alerts: Kingston Police use Alertable, https://www.kingstonpolice.ca/alertable
 - Plow record times run about 5 hours ahead, so the site shows the day only.
+
+## Corrections and additions, 26 Dec 2026
+
+- Food resources, washrooms, red light cameras and safety zones come from the City's public map layers. See `builders/3_places_kingston.py`.
+- The City's food map lists an old address for the food bank. It is now at 4 Harvey St.
+- Speed cameras ended across Ontario on 14 Nov 2025. Red light cameras remain.
+- Divided council votes come from the City's voting table. Two of its rows look wrong: 2 Dec 2025, Queen Mary Road, has 14 names for a council of 13, and 18 Feb 2025, Cricket Field Option 4, says Carried at 4 to 9.
+- City holiday hours for pools, gyms and community centres on 1 Jan were not published, so the site says to call first.

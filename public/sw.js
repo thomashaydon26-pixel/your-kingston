@@ -1,0 +1,3 @@
+/* Shows alerts people asked for. It does nothing else: no saved pages, no tracking. */
+self.addEventListener('push', e => { let m = {}; try { m = e.data.json(); } catch { } e.waitUntil(self.registration.showNotification(m.t || 'Your Kingston', { body: m.b || 'Open the site to see more.', tag: m.tag || 'alert', icon: '/icon-192.png', badge: '/icon-192.png', data: m.u || '/' })); });
+self.addEventListener('notificationclick', e => { e.notification.close(); const u = new URL(e.notification.data || '/', self.location.origin).href; e.waitUntil(self.clients.matchAll({ type: 'window' }).then(L => { const w = L.find(c => c.url.startsWith(self.location.origin)); return w && u.startsWith(self.location.origin) ? w.focus() : self.clients.openWindow(u); })); });
