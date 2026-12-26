@@ -11,12 +11,11 @@ This branch is a working draft. Nothing is published from it. The timers are swi
 - **Today.** Weather, alerts, school buses, road closures map, news.
 - **What's Open Now.** Libraries, pools and gyms, community centres, outdoor rinks. Hours were typed in by hand on 26 Dec 2026 and stop showing after 31 Mar 2027.
 - **Community Support.** 33 services in 9 topics. 72 food places and 34 public washrooms on a map.
-- **Politics.** Councillors, meetings, budget, planning files. Votes are ready but hidden.
+- **Politics.** Councillors, meetings, budget, planning files. 57 split votes since January 2025, compared with the council minutes on 26 Dec 2026. To add more, see `builders/4_votes_kingston.py`. Check each one against the minutes first.
 - **Safety.** 7 red light cameras, 67 community safety zones. No crime map.
 
 ## Built but off
 
-- **Council votes.** `public/votes.json` is empty. Someone checks each row of the votes sheet, then `python builders/4_votes_kingston.py apply sheet.xlsx public/votes.json`. The unchecked sheet is not in this repo, and must not be.
 - **Alerts.** `worker-alerts/` is tested but not deployed. The Get Alerts button stays hidden until `public/config.json` has `push` and `pushKey`.
 
 ## Needs a person
