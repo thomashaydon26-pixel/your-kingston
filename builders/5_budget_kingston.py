@@ -22,7 +22,20 @@ G = [
  ('Health', 'heart', '', [('Public health unit', 3_858_746), ('Health care projects', 100_000)], '')]
 s = sum(v for g in G for _, v in g[3]); assert abs(s - TOTAL) <= 5, (s, TOTAL, s - TOTAL)      # the City's own tables differ by a dollar or so from rounding
 if len(sys.argv) > 2:
-    import re; T = open(sys.argv[2]).read(); src = open(__file__).read().split('\nG = [', 1)[1].split('\ns = sum', 1)[0]
+    import re; T = open(sys.argv[2]).read(); src = open(__file__).read().split('\nG = [', 1)[1].split('\n# Compare with', 1)[0]
     N = {n.replace('_', ',') for n in re.findall(r'\d+(?:_\d{3})+', src)}; miss = [n for n in N if n not in T]; assert not miss, miss; print(len(N), 'numbers found in the budget book')
-json.dump(dict(year=2026, total=round(TOTAL / 1000), link='https://www.cityofkingston.ca/council-and-city-administration/budgets-and-finances/', spend=[[n, i, a, [[k, round(v / 1000, 1)] for k, v in sorted(P, key=lambda x: -x[1])], z] for n, i, a, P, z in G]), open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
+# What the building and repairs fund and other money paid for in 2026: the capital budget, all sources, by department.
+CAP_T = 135_810_768
+CAP = [('Roads, bridges, traffic and transit', 41_634_813 + 9_866_426 + 2_975_000 + 1_145_000), ('Vehicles and equipment', 15_216_672), ('City buildings', 13_810_000), ('Technology', 11_048_528), ('Housing', 10_255_257), ('Land, business and environment', 8_070_000), ('Recreation, arts and museums', 7_622_349 + 195_000 + 110_000), ('Fire and police', 7_002_482 + 2_300_000), ('Parking', 3_029_596)]
+CAP.append(('Everything else', CAP_T - sum(v for _, v in CAP))); assert 0 < CAP[-1][1] < 3_000_000
+# Compare with other cities. Same year, same groups, dollars paid from property tax. Keep the notes: they say why two numbers differ.
+V = {g[0]: sum(v for _, v in g[3]) for g in G}; CRCA = 2_106_605
+NOTE = ['Both include the river and flood control agency.', 'Kingston’s fund for big repairs is counted here, and it covers buildings and vehicles too. That makes Kingston’s number look bigger.', 'Both include the library.', 'Kingston runs these itself. Belleville pays Hastings County to run them.', 'Kingston’s includes tax relief and write-offs.', '', 'Belleville’s includes storm drains. Kingston counts those with roads.', 'Belleville pays for paramedics here. Kingston homes pay for them through a separate County of Frontenac charge on the tax bill.']
+ROW = ['Police, fire and flood control', 'Roads, transit and repairs', 'Parks, recreation and culture', 'Housing and social services', 'City hall', 'Planning and business', 'Garbage and environment', 'Health']
+KIN = [V['Police and fire'] + CRCA, V['Roads and transit'] + V['Building and repairs'], V['Parks, recreation and culture'], V['Housing and social services'], V['City hall'], V['Planning and business'] - CRCA, V['Garbage'], V['Health']]; assert abs(sum(KIN) - TOTAL) <= 5
+# Belleville, thousands of dollars: the 2026 column in its 2027 working draft budget, 15 December 2026. Engineering is with roads.
+BEL = [52_788, 32_602 + 505, 24_646, 14_822, 9_369, 4_836, 2_658, 7_093]; assert sum(BEL) == 149_319
+sh = lambda L: [round(v / sum(L) * 100, 2) for v in L]
+COMPARE = dict(rows=ROW, note=NOTE, me=sh(KIN), cities=[dict(name='Belleville', site='https://www.yourbelleville.ca/politics/', v=sh(BEL))])      # add the next city here
+json.dump(dict(compare=COMPARE, cap=[[n, round(v / 1e6, 1)] for n, v in sorted(CAP, key=lambda x: -x[1])], year=2026, total=round(TOTAL / 1000), link='https://www.cityofkingston.ca/council-and-city-administration/budgets-and-finances/', spend=[[n, i, a, [[k, round(v / 1000, 1)] for k, v in sorted(P, key=lambda x: -x[1])], z] for n, i, a, P, z in G]), open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
 for n, _, _, P, _ in G: v = sum(x[1] for x in P); print(f'{n:32}{v:>14,}  ${v / TOTAL * 100:.2f}')
