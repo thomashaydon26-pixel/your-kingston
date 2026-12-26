@@ -17,6 +17,10 @@ FORMER = {'Paterson': 'Bryan Paterson, former mayor', 'Oosterhof': 'Gary Oosterh
 COLS = ['Checked? (yes / no)', 'Date', 'Title on the site', 'Result', 'Voted yes', 'Voted no', 'Absent', 'Look closely', 'The City’s exact words']
 VOTE = {'yea': 'f', 'yay': 'f', 'nay': 'a', 'absent': 'b'}
 last = lambda s: s.split()[-1]
+TOPICS = [('Environment', r'bill 140'), ('Heritage', r'heritage|tragically'), ('Taxis & roads', r'taxi|highway 15|roundabout|speed rail|safety zones'), ('Housing & shelter', r'housing|shelter|palmerston|900 division|temperature|consumption|924 sydenham|homeless'),
+          ('Land & building', r'zoning|official plan|gore road|brownfield|better homes'), ('Environment', r'tree|woodland|emissions|air conditioner|heat response|bill 140|enbridge'),
+          ('Recreation & fees', r'cricket|swimming|non-resident|resident user|stadium|recreation'), ('Water & wastewater', r'wastewater')]
+topic = lambda h: next((t for t, p in TOPICS if re.search(p, h, re.I)), 'How the City runs')      # the first that fits. A filter only, so keep the names plain
 def pull():
     out = []
     while True:
@@ -63,7 +67,7 @@ def apply(src, out):
         if str(r[0] or '').strip().lower() != 'yes': continue
         f, a, b = ([x.strip() for x in (r[i] or '').split(',') if x.strip()] for i in (4, 5, 6)); assert len(set(f + a + b)) == 13, ('13 names are needed', r[1], r[2])
         p = str(r[3]).startswith('Passed'); assert (len(f) > len(a)) == p, ('the result does not match the count', r[1], r[2])
-        V.append(dict(d=str(r[1])[:10], h=r[2].strip(), p=int(p), f=f, a=a, b=b, c=r[8]))
+        V.append(dict(d=str(r[1])[:10], h=r[2].strip(), t=topic(r[2]), p=int(p), f=f, a=a, b=b, c=r[8]))
     V.sort(key=lambda v: v['d'], reverse=True)
     used = {x for v in V for k in 'fab' for x in v[k]}
     json.dump(dict(votes=V, former=[[k, n] for k, n in FORMER.items() if k in used]), open(out, 'w'), ensure_ascii=False, separators=(',', ':')); print(len(V), 'checked votes published')
